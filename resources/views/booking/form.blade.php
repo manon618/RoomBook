@@ -899,14 +899,32 @@
                                 </div>
 
                                 <div class="col-12">
-                                    <div class="position-relative">
-                                        <label for="payment_slip" class="form-label fw-bold">
+                                    <div class="position-relative" lang="en">
+                                        <label for="payment_slip" class="form-label fw-bold" lang="en">
                                             <i class="fas fa-receipt me-2 text-primary"></i>
                                             Payment Slip (Bank Transfer Receipt) *
                                         </label>
-                                        <input type="file" class="form-control" name="payment_slip" id="payment_slip" 
-                                            required accept="image/*" lang="en">
-                                        <div class="form-text mt-2">
+                                        
+                                        <!-- Hidden file input -->
+                                        <input type="file" id="payment_slip" name="payment_slip" 
+                                               accept="image/jpeg,image/jpg,image/png" 
+                                               style="display: none;" 
+                                               required>
+                                        
+                                        <!-- Custom upload button -->
+                                        <div class="d-flex align-items-center gap-3">
+                                            <button type="button" class="btn btn-primary" id="uploadBtn" onclick="document.getElementById('payment_slip').click()">
+                                                <i class="fas fa-upload me-2"></i>Choose File
+                                            </button>
+                                            <span id="fileName" class="text-muted">No file selected</span>
+                                        </div>
+                                        
+                                        <!-- File preview -->
+                                        <div id="filePreview" class="mt-3" style="display: none;">
+                                            <img id="previewImage" src="" alt="Payment Slip Preview" class="img-thumbnail" style="max-width: 200px; max-height: 200px;">
+                                        </div>
+                                        
+                                        <div class="form-text mt-2" lang="en">
                                             <i class="fas fa-info-circle text-primary me-1"></i>
                                             Please upload your bank transfer receipt or payment slip (JPG, PNG format only)
                                         </div>
