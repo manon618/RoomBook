@@ -1215,41 +1215,42 @@
         // Initialize guest fields on page load
         document.addEventListener('DOMContentLoaded', function() {
             toggleGuestFields();
-        });
-
-        const uploadBtn = document.getElementById('uploadBtn');
-        const paymentSlipInput = document.getElementById('payment_slip');
-        const fileName = document.getElementById('fileName');
-
-        // Handle button click to trigger file input
-        uploadBtn.addEventListener('click', function() {
-            paymentSlipInput.click();
-        });
-
-        // Handle file input change
-        paymentSlipInput.addEventListener('change', function(e) {
-            const file = e.target.files[0];
             
-            if (file) {
-                // Update file name display
-                fileName.textContent = file.name;
-                fileName.classList.remove('text-muted');
-                fileName.classList.add('text-success');
+            // File input handlers
+            const uploadBtn = document.getElementById('uploadBtn');
+            const paymentSlipInput = document.getElementById('payment_slip');
+            const fileName = document.getElementById('fileName');
+
+            // Handle button click to trigger file input
+            uploadBtn.addEventListener('click', function() {
+                paymentSlipInput.click();
+            });
+
+            // Handle file input change
+            paymentSlipInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
                 
-                // Update button text and style
-                uploadBtn.innerHTML = '<i class="fas fa-check me-2"></i>File Selected';
-                uploadBtn.classList.remove('btn-primary');
-                uploadBtn.classList.add('btn-success');
-            } else {
-                // Reset to default state
-                fileName.textContent = 'No file selected';
-                fileName.classList.remove('text-success');
-                fileName.classList.add('text-muted');
-                
-                uploadBtn.innerHTML = '<i class="fas fa-upload me-2"></i>Choose File';
-                uploadBtn.classList.remove('btn-success');
-                uploadBtn.classList.add('btn-primary');
-            }
+                if (file) {
+                    // Update file name display
+                    fileName.textContent = file.name;
+                    fileName.classList.remove('text-muted');
+                    fileName.classList.add('text-success');
+                    
+                    // Update button text and style
+                    uploadBtn.innerHTML = '<i class="fas fa-check me-2"></i>File Selected';
+                    uploadBtn.classList.remove('btn-primary');
+                    uploadBtn.classList.add('btn-success');
+                } else {
+                    // Reset to default state
+                    fileName.textContent = 'No file selected';
+                    fileName.classList.remove('text-success');
+                    fileName.classList.add('text-muted');
+                    
+                    uploadBtn.innerHTML = '<i class="fas fa-upload me-2"></i>Choose File';
+                    uploadBtn.classList.remove('btn-success');
+                    uploadBtn.classList.add('btn-primary');
+                }
+            });
         });
     </script>
 </body>
