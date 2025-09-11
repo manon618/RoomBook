@@ -1222,12 +1222,15 @@
             const fileName = document.getElementById('fileName');
 
             // Handle button click to trigger file input
-            uploadBtn.addEventListener('click', function() {
+            uploadBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
                 paymentSlipInput.click();
             });
 
             // Handle file input change
             paymentSlipInput.addEventListener('change', function(e) {
+                e.stopPropagation();
                 const file = e.target.files[0];
                 
                 if (file) {
