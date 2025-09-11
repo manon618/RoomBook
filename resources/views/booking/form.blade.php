@@ -230,7 +230,7 @@
             <div class="row justify-content-center">
                 <div class="col-lg-8 col-xl-7">
                     <div class="booking-card p-5">
-                        <h1 class="booking-title">🏨 Grand Prince Osaka Booking</h1>
+                        <h1 class="booking-title">🏨 Grand Prince Osaka Booking 18-19 December</h1>
 
                         @if ($errors->any())
                             <div class="alert alert-danger mb-4">
