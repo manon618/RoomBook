@@ -911,7 +911,7 @@
                                         
                                         <!-- Custom upload button -->
                                         <div class="d-flex align-items-center gap-3">
-                                            <button type="button" class="btn btn-primary" id="uploadBtn" onclick="document.getElementById('payment_slip').click()">
+                                            <button type="button" class="btn btn-primary" id="uploadBtn">
                                                 <i class="fas fa-upload me-2"></i>Choose File
                                             </button>
                                             <span id="fileName" class="text-muted">No file selected</span>
@@ -1220,12 +1220,16 @@
             const uploadBtn = document.getElementById('uploadBtn');
             const paymentSlipInput = document.getElementById('payment_slip');
             const fileName = document.getElementById('fileName');
+            let fileDialogOpen = false;
 
             // Handle button click to trigger file input
             uploadBtn.addEventListener('click', function(e) {
                 e.preventDefault();
                 e.stopPropagation();
-                paymentSlipInput.click();
+                if (!fileDialogOpen) {
+                    fileDialogOpen = true;
+                    paymentSlipInput.click();
+                }
             });
 
             // Handle file input change
@@ -1253,6 +1257,7 @@
                     uploadBtn.classList.remove('btn-success');
                     uploadBtn.classList.add('btn-primary');
                 }
+                fileDialogOpen = false;
             });
         });
     </script>
