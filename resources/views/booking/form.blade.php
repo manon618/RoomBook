@@ -938,16 +938,16 @@
                                 </div>
 
                                 <div class="col-12">
-                                    <div class="form-floating position-relative">
+                                    <div class="position-relative">
+                                        <label for="guest_count" class="form-label">Number of Guests</label>
                                         <select class="form-select" name="guest_count" id="guest_count"
                                             onchange="toggleGuestFields()">
-                                            <option value=""></option>
+                                            <option value="">Select Number of Guests</option>
                                             <option value="1" {{ old('guest_count') == '1' ? 'selected' : '' }}>1
                                                 Guest</option>
                                             <option value="2" {{ old('guest_count') == '2' ? 'selected' : '' }}>2
                                                 Guests</option>
                                         </select>
-                                        <label for="guest_count" class="form-label ms-2">Number of Guests</label>
                                         <i class="fas fa-users input-icon"></i>
                                     </div>
                                 </div>

@@ -10,8 +10,8 @@ Auth::routes();
 Route::get('/', [BookingController::class, 'form'])->name('booking.form');
 Route::post('/book', [BookingController::class, 'store'])->name('booking.store');
 
-// Admin routes
-Route::get('/login', [AdminController::class, 'login'])->name('admin.login');
+// Admin authentication routes
+Route::get('/login', [AdminController::class, 'login'])->name('login');
 Route::post('/login', [AdminController::class, 'authenticate'])->name('admin.authenticate');
 
 Route::middleware('auth')->group(function () {
