@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -254,7 +255,8 @@
                             </div>
                         @endif
 
-                        <form id="bookingForm" method="POST" action="{{ route('booking.store') }}" enctype="multipart/form-data" novalidate>
+                        <form id="bookingForm" method="POST" action="{{ route('booking.store') }}"
+                            enctype="multipart/form-data" novalidate>
                             @csrf
                             <div class="row g-4">
                                 <!-- Personal Information Section -->
@@ -294,26 +296,50 @@
 
                                 <div class="col-12">
                                     <div class="position-relative">
-                                        <label for="country" class="form-label">Country <span class="text-danger">*</span></label>
+                                        <label for="country" class="form-label">Country <span
+                                                class="text-danger">*</span></label>
                                         <select class="form-control" name="country" id="country" required>
                                             <option value="">Select Country</option>
-                                            <option value="Thailand" {{ old('country') == 'Thailand' ? 'selected' : '' }}>Thailand</option>
-                                            <option value="Japan" {{ old('country') == 'Japan' ? 'selected' : '' }}>Japan</option>
-                                            <option value="South Korea" {{ old('country') == 'South Korea' ? 'selected' : '' }}>South Korea</option>
-                                            <option value="China" {{ old('country') == 'China' ? 'selected' : '' }}>China</option>
-                                            <option value="Singapore" {{ old('country') == 'Singapore' ? 'selected' : '' }}>Singapore</option>
-                                            <option value="Malaysia" {{ old('country') == 'Malaysia' ? 'selected' : '' }}>Malaysia</option>
-                                            <option value="Indonesia" {{ old('country') == 'Indonesia' ? 'selected' : '' }}>Indonesia</option>
-                                            <option value="Philippines" {{ old('country') == 'Philippines' ? 'selected' : '' }}>Philippines</option>
-                                            <option value="Vietnam" {{ old('country') == 'Vietnam' ? 'selected' : '' }}>Vietnam</option>
-                                            <option value="India" {{ old('country') == 'India' ? 'selected' : '' }}>India</option>
-                                            <option value="United States" {{ old('country') == 'United States' ? 'selected' : '' }}>United States</option>
-                                            <option value="United Kingdom" {{ old('country') == 'United Kingdom' ? 'selected' : '' }}>United Kingdom</option>
-                                            <option value="Australia" {{ old('country') == 'Australia' ? 'selected' : '' }}>Australia</option>
-                                            <option value="Canada" {{ old('country') == 'Canada' ? 'selected' : '' }}>Canada</option>
-                                            <option value="Germany" {{ old('country') == 'Germany' ? 'selected' : '' }}>Germany</option>
-                                            <option value="France" {{ old('country') == 'France' ? 'selected' : '' }}>France</option>
-                                            <option value="Other" {{ old('country') == 'Other' ? 'selected' : '' }}>Other</option>
+                                            <option value="Thailand"
+                                                {{ old('country') == 'Thailand' ? 'selected' : '' }}>Thailand</option>
+                                            <option value="Japan" {{ old('country') == 'Japan' ? 'selected' : '' }}>
+                                                Japan</option>
+                                            <option value="South Korea"
+                                                {{ old('country') == 'South Korea' ? 'selected' : '' }}>South Korea
+                                            </option>
+                                            <option value="China" {{ old('country') == 'China' ? 'selected' : '' }}>
+                                                China</option>
+                                            <option value="Singapore"
+                                                {{ old('country') == 'Singapore' ? 'selected' : '' }}>Singapore</option>
+                                            <option value="Malaysia"
+                                                {{ old('country') == 'Malaysia' ? 'selected' : '' }}>Malaysia</option>
+                                            <option value="Indonesia"
+                                                {{ old('country') == 'Indonesia' ? 'selected' : '' }}>Indonesia
+                                            </option>
+                                            <option value="Philippines"
+                                                {{ old('country') == 'Philippines' ? 'selected' : '' }}>Philippines
+                                            </option>
+                                            <option value="Vietnam"
+                                                {{ old('country') == 'Vietnam' ? 'selected' : '' }}>Vietnam</option>
+                                            <option value="India" {{ old('country') == 'India' ? 'selected' : '' }}>
+                                                India</option>
+                                            <option value="United States"
+                                                {{ old('country') == 'United States' ? 'selected' : '' }}>United States
+                                            </option>
+                                            <option value="United Kingdom"
+                                                {{ old('country') == 'United Kingdom' ? 'selected' : '' }}>United
+                                                Kingdom</option>
+                                            <option value="Australia"
+                                                {{ old('country') == 'Australia' ? 'selected' : '' }}>Australia
+                                            </option>
+                                            <option value="Canada" {{ old('country') == 'Canada' ? 'selected' : '' }}>
+                                                Canada</option>
+                                            <option value="Germany"
+                                                {{ old('country') == 'Germany' ? 'selected' : '' }}>Germany</option>
+                                            <option value="France" {{ old('country') == 'France' ? 'selected' : '' }}>
+                                                France</option>
+                                            <option value="Other" {{ old('country') == 'Other' ? 'selected' : '' }}>
+                                                Other</option>
                                         </select>
                                         <i class="fas fa-globe input-icon"></i>
                                     </div>
@@ -338,8 +364,8 @@
 
                                 <div class="col-md-6">
                                     <div class="form-floating position-relative">
-                                        <input type="email" class="form-control" name="email" id="email" required
-                                            value="{{ old('email') }}" placeholder="Email">
+                                        <input type="email" class="form-control" name="email" id="email"
+                                            required value="{{ old('email') }}" placeholder="Email">
                                         <label for="email">Email (for confirmation) *</label>
                                         <i class="fas fa-envelope input-icon"></i>
                                     </div>
@@ -359,13 +385,11 @@
                                             <i class="fas fa-receipt me-2 text-primary"></i>
                                             Payment Slip (Bank Transfer Receipt) *
                                         </label>
-                                        
+
                                         <!-- Hidden file input -->
-                                        <input type="file" id="payment_slip" name="payment_slip" 
-                                               accept="image/jpeg,image/jpg,image/png" 
-                                               style="display: none;" 
-                                               required>
-                                        
+                                        <input type="file" id="payment_slip" name="payment_slip"
+                                            accept="image/jpeg,image/jpg,image/png" style="display: none;" required>
+
                                         <!-- Custom upload button -->
                                         <div class="d-flex align-items-center gap-3">
                                             <button type="button" class="btn btn-primary" id="uploadBtn">
@@ -373,15 +397,17 @@
                                             </button>
                                             <span id="fileName" class="text-muted">No file selected</span>
                                         </div>
-                                        
+
                                         <!-- File preview -->
                                         <div id="filePreview" class="mt-3" style="display: none;">
-                                            <img id="previewImage" src="" alt="Payment Slip Preview" class="img-thumbnail" style="max-width: 200px; max-height: 200px;">
+                                            <img id="previewImage" src="" alt="Payment Slip Preview"
+                                                class="img-thumbnail" style="max-width: 200px; max-height: 200px;">
                                         </div>
-                                        
+
                                         <div class="form-text mt-2" lang="en">
                                             <i class="fas fa-info-circle text-primary me-1"></i>
-                                            Please upload your bank transfer receipt or payment slip (JPG, PNG format only)
+                                            Please upload your bank transfer receipt or payment slip (JPG, PNG format
+                                            only)
                                         </div>
                                     </div>
                                 </div>
@@ -404,6 +430,8 @@
                                                 Guest</option>
                                             <option value="2" {{ old('guest_count') == '2' ? 'selected' : '' }}>2
                                                 Guests</option>
+                                            <option value="3" {{ old('guest_count') == '3' ? 'selected' : '' }}>3
+                                                Guests</option>
                                         </select>
                                         <i class="fas fa-users input-icon"></i>
                                     </div>
@@ -421,22 +449,25 @@
                                                 <div class="row g-2">
                                                     <div class="col-md-4">
                                                         <div class="form-floating">
-                                                            <input class="form-control" name="guest_first_names[]" id="guest1_first"
-                                                                placeholder="Guest 1 First Name" value="{{ old('guest_first_names.0') }}">
+                                                            <input class="form-control" name="guest_first_names[]"
+                                                                id="guest1_first" placeholder="Guest 1 First Name"
+                                                                value="{{ old('guest_first_names.0') }}">
                                                             <label for="guest1_first">Guest 1 First Name</label>
                                                         </div>
                                                     </div>
                                                     <div class="col-md-4">
                                                         <div class="form-floating">
-                                                            <input class="form-control" name="guest_middle_names[]" id="guest1_middle"
-                                                                placeholder="Guest 1 Middle Name" value="{{ old('guest_middle_names.0') }}">
+                                                            <input class="form-control" name="guest_middle_names[]"
+                                                                id="guest1_middle" placeholder="Guest 1 Middle Name"
+                                                                value="{{ old('guest_middle_names.0') }}">
                                                             <label for="guest1_middle">Guest 1 Middle Name</label>
                                                         </div>
                                                     </div>
                                                     <div class="col-md-4">
                                                         <div class="form-floating">
-                                                            <input class="form-control" name="guest_last_names[]" id="guest1_last"
-                                                                placeholder="Guest 1 Last Name" value="{{ old('guest_last_names.0') }}">
+                                                            <input class="form-control" name="guest_last_names[]"
+                                                                id="guest1_last" placeholder="Guest 1 Last Name"
+                                                                value="{{ old('guest_last_names.0') }}">
                                                             <label for="guest1_last">Guest 1 Last Name</label>
                                                         </div>
                                                     </div>
@@ -446,22 +477,25 @@
                                                 <div class="row g-2">
                                                     <div class="col-md-4">
                                                         <div class="form-floating">
-                                                            <input class="form-control" name="guest_first_names[]" id="guest2_first"
-                                                                placeholder="Guest 2 First Name" value="{{ old('guest_first_names.1') }}">
+                                                            <input class="form-control" name="guest_first_names[]"
+                                                                id="guest2_first" placeholder="Guest 2 First Name"
+                                                                value="{{ old('guest_first_names.1') }}">
                                                             <label for="guest2_first">Guest 2 First Name</label>
                                                         </div>
                                                     </div>
                                                     <div class="col-md-4">
                                                         <div class="form-floating">
-                                                            <input class="form-control" name="guest_middle_names[]" id="guest2_middle"
-                                                                placeholder="Guest 2 Middle Name" value="{{ old('guest_middle_names.1') }}">
+                                                            <input class="form-control" name="guest_middle_names[]"
+                                                                id="guest2_middle" placeholder="Guest 2 Middle Name"
+                                                                value="{{ old('guest_middle_names.1') }}">
                                                             <label for="guest2_middle">Guest 2 Middle Name</label>
                                                         </div>
                                                     </div>
                                                     <div class="col-md-4">
                                                         <div class="form-floating">
-                                                            <input class="form-control" name="guest_last_names[]" id="guest2_last"
-                                                                placeholder="Guest 2 Last Name" value="{{ old('guest_last_names.1') }}">
+                                                            <input class="form-control" name="guest_last_names[]"
+                                                                id="guest2_last" placeholder="Guest 2 Last Name"
+                                                                value="{{ old('guest_last_names.1') }}">
                                                             <label for="guest2_last">Guest 2 Last Name</label>
                                                         </div>
                                                     </div>
@@ -575,7 +609,7 @@
             // Show toast with vanilla JavaScript
             toastElement.style.display = 'block';
             toastElement.classList.add('show');
-            
+
             // Auto hide after 5 seconds
             setTimeout(() => {
                 toastElement.classList.remove('show');
@@ -672,7 +706,7 @@
         // Initialize guest fields on page load
         document.addEventListener('DOMContentLoaded', function() {
             toggleGuestFields();
-            
+
             // File input handlers
             const uploadBtn = document.getElementById('uploadBtn');
             const paymentSlipInput = document.getElementById('payment_slip');
@@ -693,13 +727,13 @@
             paymentSlipInput.addEventListener('change', function(e) {
                 e.stopPropagation();
                 const file = e.target.files[0];
-                
+
                 if (file) {
                     // Update file name display
                     fileName.textContent = file.name;
                     fileName.classList.remove('text-muted');
                     fileName.classList.add('text-success');
-                    
+
                     // Update button text and style
                     uploadBtn.innerHTML = '<i class="fas fa-check me-2"></i>File Selected';
                     uploadBtn.classList.remove('btn-primary');
@@ -709,7 +743,7 @@
                     fileName.textContent = 'No file selected';
                     fileName.classList.remove('text-success');
                     fileName.classList.add('text-muted');
-                    
+
                     uploadBtn.innerHTML = '<i class="fas fa-upload me-2"></i>Choose File';
                     uploadBtn.classList.remove('btn-success');
                     uploadBtn.classList.add('btn-primary');
@@ -718,5 +752,6 @@
             });
         });
     </script>
-</body>
+    </body>
+
 </html>
