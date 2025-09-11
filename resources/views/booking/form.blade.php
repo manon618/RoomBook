@@ -1217,4 +1217,5 @@
             toggleGuestFields();
         });
     </script>
-@endsection
+</body>
+</html>
