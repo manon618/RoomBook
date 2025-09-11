@@ -947,7 +947,7 @@
                                             <option value="2" {{ old('guest_count') == '2' ? 'selected' : '' }}>2
                                                 Guests</option>
                                         </select>
-                                        <label for="guest_count">Number of Guests</label>
+                                        <label for="guest_count" class="form-label ms-2">Number of Guests</label>
                                         <i class="fas fa-users input-icon"></i>
                                     </div>
                                 </div>
