@@ -864,8 +864,8 @@
 
                                 <div class="col-md-6">
                                     <div class="form-floating position-relative">
-                                        <input type="email" class="form-control" name="email" id="email"
-                                            required value="{{ old('email') }}" placeholder="Email">
+                                        <input type="email" class="form-control" name="email" id="email" required
+                                            value="{{ old('email') }}" placeholder="Email">
                                         <label for="email">Email (for confirmation) *</label>
                                         <i class="fas fa-envelope input-icon"></i>
                                     </div>
@@ -881,7 +881,7 @@
 
                                 <div class="col-12">
                                     <div class="form-floating position-relative">
-                                        <select class="form-select" name="guest_count" id="guest_count" required
+                                        <select class="form-select" name="guest_count" id="guest_count"
                                             onchange="toggleGuestFields()">
                                             <option value="">Select Number of Guests</option>
                                             <option value="1" {{ old('guest_count') == '1' ? 'selected' : '' }}>1
@@ -889,7 +889,7 @@
                                             <option value="2" {{ old('guest_count') == '2' ? 'selected' : '' }}>2
                                                 Guests</option>
                                         </select>
-                                        <label for="guest_count">Number of Guests *</label>
+                                        <label for="guest_count">Number of Guests</label>
                                         <i class="fas fa-users input-icon"></i>
                                     </div>
                                 </div>
@@ -899,21 +899,21 @@
                                     <div class="guest-section">
                                         <div class="guest-section-title">
                                             <i class="fas fa-user-friends"></i>
-                                            Additional Guest Names
+                                            Additional Guest Names (Optional)
                                         </div>
                                         <div class="row g-3">
                                             <div class="col-12 guest-name-field" id="guest1Field">
                                                 <div class="form-floating">
                                                     <input class="form-control" name="guest_names[]" id="guest1"
                                                         placeholder="Guest 1 Name" value="{{ old('guest_names.0') }}">
-                                                    <label for="guest1">Guest 1 Name *</label>
+                                                    <label for="guest1">Guest 1 Name</label>
                                                 </div>
                                             </div>
                                             <div class="col-12 guest-name-field" id="guest2Field">
                                                 <div class="form-floating">
                                                     <input class="form-control" name="guest_names[]" id="guest2"
                                                         placeholder="Guest 2 Name" value="{{ old('guest_names.1') }}">
-                                                    <label for="guest2">Guest 2 Name *</label>
+                                                    <label for="guest2">Guest 2 Name</label>
                                                 </div>
                                             </div>
                                         </div>
@@ -1046,10 +1046,6 @@
                 {
                     id: 'email',
                     name: 'Email'
-                },
-                {
-                    id: 'guest_count',
-                    name: 'Number of Guests'
                 }
             ];
 
@@ -1062,7 +1058,7 @@
                 }
             });
 
-            // Check guest names if required
+            // Check guest names if guest_count is selected
             const guestCount = document.getElementById('guest_count').value;
             if (guestCount === '1') {
                 const guest1 = document.getElementById('guest1');

@@ -19,13 +19,23 @@ class BookingController extends Controller
         $data = $request->validate([
             'first_name'        => 'required|string|max:100',
             'last_name'         => 'required|string|max:100',
-            'country'           => 'nullable|string|max:100',
-            'guest_count'       => 'required|integer|min:1|max:10',
-            'phone'             => 'nullable|string|max:50',
-            'email'             => 'nullable|email|max:255',
+            'country'           => 'required|string|max:100',
+            'guest_count'       => 'nullable|integer|min:1|max:10',
+            'phone'             => 'required|string|max:50',
+            'email'             => 'required|email|max:255',
             'guest_names'       => 'array|max:3',
             'guest_names.*'     => 'nullable|string|max:100'
         ]);
+
+        // If guest_count is provided, validate that guest names are provided
+        if (!empty($data['guest_count'])) {
+            $guestCount = (int)$data['guest_count'];
+            $guestNames = array_filter($data['guest_names'] ?? [], fn($n) => filled($n));
+            
+            if (count($guestNames) < $guestCount) {
+                return back()->withErrors(['guest_names' => 'Please provide names for all guests.'])->withInput();
+            }
+        }
 
         $booking = DB::transaction(function() use ($data) {
             $row = DB::table('inventory')->lockForUpdate()->first();
@@ -42,7 +52,7 @@ class BookingController extends Controller
                 'first_name'  => $data['first_name'],
                 'last_name'   => $data['last_name'],
                 'country'     => $data['country'] ?? null,
-                'guest_count' => $data['guest_count'],
+                'guest_count' => $data['guest_count'] ?? 0,
                 'phone'       => $data['phone'] ?? null,
                 'email'       => $data['email'] ?? null,
             ]);
