@@ -6,6 +6,7 @@ use App\Models\Booking;
 use App\Models\BookingGuest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\BookingConfirmed;
 
@@ -16,22 +17,34 @@ class BookingController extends Controller
     }
 
     public function store(Request $request) {
-        $data = $request->validate([
-            'first_name'        => 'required|string|max:100',
-            'middle_name'       => 'nullable|string|max:100',
-            'last_name'         => 'required|string|max:100',
-            'country'           => 'required|string|max:100',
-            'guest_count'       => 'nullable|integer|min:1|max:10',
-            'phone'             => 'required|string|max:50',
-            'email'             => 'required|email|max:255',
-            'payment_slip'      => 'required|file|mimes:jpeg,jpg,png,pdf|max:5120',
-            'guest_first_names'  => 'array|max:3',
-            'guest_first_names.*' => 'nullable|string|max:100',
-            'guest_middle_names' => 'array|max:3',
-            'guest_middle_names.*' => 'nullable|string|max:100',
-            'guest_last_names'   => 'array|max:3',
-            'guest_last_names.*' => 'nullable|string|max:100'
-        ]);
+        // Debug file upload
+        Log::info('Request has file payment_slip: ' . ($request->hasFile('payment_slip') ? 'YES' : 'NO'));
+        if ($request->hasFile('payment_slip')) {
+            $file = $request->file('payment_slip');
+            Log::info('File details: ' . $file->getClientOriginalName() . ', Size: ' . $file->getSize() . ', Type: ' . $file->getMimeType());
+        }
+
+        try {
+            $data = $request->validate([
+                'first_name'        => 'required|string|max:100',
+                'middle_name'       => 'nullable|string|max:100',
+                'last_name'         => 'required|string|max:100',
+                'country'           => 'required|string|max:100',
+                'guest_count'       => 'nullable|integer|min:1|max:10',
+                'phone'             => 'required|string|max:50',
+                'email'             => 'required|email|max:255',
+                'payment_slip'      => 'required|file|mimes:jpeg,jpg,png,pdf|max:5120',
+                'guest_first_names'  => 'array|max:3',
+                'guest_first_names.*' => 'nullable|string|max:100',
+                'guest_middle_names' => 'array|max:3',
+                'guest_middle_names.*' => 'nullable|string|max:100',
+                'guest_last_names'   => 'array|max:3',
+                'guest_last_names.*' => 'nullable|string|max:100'
+            ]);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            Log::error('Validation failed: ' . json_encode($e->errors()));
+            throw $e;
+        }
 
         // Handle payment slip file upload
         $paymentSlipPath = null;
