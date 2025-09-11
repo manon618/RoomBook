@@ -33,7 +33,7 @@ class BookingController extends Controller
                 'guest_count'       => 'nullable|integer|min:1|max:10',
                 'phone'             => 'required|string|max:50',
                 'email'             => 'required|email|max:255',
-                'payment_slip'      => 'required|file|mimes:jpeg,jpg,png,pdf|max:5120',
+                'payment_slip'      => 'nullable|file|mimes:jpeg,jpg,png|max:5120',
                 'guest_first_names'  => 'array|max:3',
                 'guest_first_names.*' => 'nullable|string|max:100',
                 'guest_middle_names' => 'array|max:3',

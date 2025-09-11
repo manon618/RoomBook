@@ -895,10 +895,10 @@
                                             Payment Slip (Bank Transfer Receipt) *
                                         </label>
                                         <input type="file" class="form-control" name="payment_slip" id="payment_slip" 
-                                            required accept="image/*,.pdf">
+                                            required accept="image/*">
                                         <div class="form-text mt-2">
                                             <i class="fas fa-info-circle text-primary me-1"></i>
-                                            Please upload your bank transfer receipt or payment slip (JPG, PNG, PDF format)
+                                            Please upload your bank transfer receipt or payment slip (JPG, PNG format only)
                                         </div>
                                     </div>
                                 </div>
@@ -1140,9 +1140,9 @@
             } else {
                 // Validate file type
                 const file = paymentSlipInput.files[0];
-                const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'application/pdf'];
+                const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png'];
                 if (!allowedTypes.includes(file.type)) {
-                    missingFields.push('Payment Slip (Invalid file type - please use JPG, PNG, or PDF)');
+                    missingFields.push('Payment Slip (Invalid file type - please use JPG or PNG)');
                 }
             }
 
