@@ -257,7 +257,7 @@
                                     </h5>
                                 </div>
 
-                                <div class="col-md-6">
+                                <div class="col-md-4">
                                     <div class="form-floating position-relative">
                                         <input class="form-control" name="first_name" id="first_name" required
                                             value="{{ old('first_name') }}" placeholder="First Name">
@@ -266,7 +266,16 @@
                                     </div>
                                 </div>
 
-                                <div class="col-md-6">
+                                <div class="col-md-4">
+                                    <div class="form-floating position-relative">
+                                        <input class="form-control" name="middle_name" id="middle_name"
+                                            value="{{ old('middle_name') }}" placeholder="Middle Name">
+                                        <label for="middle_name">Middle Name</label>
+                                        <i class="fas fa-user input-icon"></i>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
                                     <div class="form-floating position-relative">
                                         <input class="form-control" name="last_name" id="last_name" required
                                             value="{{ old('last_name') }}" placeholder="Last Name">
@@ -871,6 +880,27 @@
                                     </div>
                                 </div>
 
+                                <!-- Payment Information Section -->
+                                <div class="col-12 mt-5">
+                                    <h5 class="text-muted mb-3 d-flex align-items-center">
+                                        <i class="fas fa-credit-card me-2 text-primary"></i>
+                                        Payment Information
+                                    </h5>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="form-floating position-relative">
+                                        <input type="file" class="form-control" name="payment_slip" id="payment_slip" 
+                                            required accept="image/*,.pdf" placeholder="Payment Slip">
+                                        <label for="payment_slip">Payment Slip (Bank Transfer Receipt) *</label>
+                                        <i class="fas fa-receipt input-icon"></i>
+                                    </div>
+                                    <div class="form-text mt-2">
+                                        <i class="fas fa-info-circle text-primary me-1"></i>
+                                        Please upload your bank transfer receipt or payment slip (JPG, PNG, PDF format)
+                                    </div>
+                                </div>
+
                                 <!-- Booking Details Section -->
                                 <div class="col-12 mt-5">
                                     <h5 class="text-muted mb-3 d-flex align-items-center">
@@ -903,17 +933,53 @@
                                         </div>
                                         <div class="row g-3">
                                             <div class="col-12 guest-name-field" id="guest1Field">
-                                                <div class="form-floating">
-                                                    <input class="form-control" name="guest_names[]" id="guest1"
-                                                        placeholder="Guest 1 Name" value="{{ old('guest_names.0') }}">
-                                                    <label for="guest1">Guest 1 Name</label>
+                                                <div class="row g-2">
+                                                    <div class="col-md-4">
+                                                        <div class="form-floating">
+                                                            <input class="form-control" name="guest_first_names[]" id="guest1_first"
+                                                                placeholder="Guest 1 First Name" value="{{ old('guest_first_names.0') }}">
+                                                            <label for="guest1_first">Guest 1 First Name</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="form-floating">
+                                                            <input class="form-control" name="guest_middle_names[]" id="guest1_middle"
+                                                                placeholder="Guest 1 Middle Name" value="{{ old('guest_middle_names.0') }}">
+                                                            <label for="guest1_middle">Guest 1 Middle Name</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="form-floating">
+                                                            <input class="form-control" name="guest_last_names[]" id="guest1_last"
+                                                                placeholder="Guest 1 Last Name" value="{{ old('guest_last_names.0') }}">
+                                                            <label for="guest1_last">Guest 1 Last Name</label>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                             <div class="col-12 guest-name-field" id="guest2Field">
-                                                <div class="form-floating">
-                                                    <input class="form-control" name="guest_names[]" id="guest2"
-                                                        placeholder="Guest 2 Name" value="{{ old('guest_names.1') }}">
-                                                    <label for="guest2">Guest 2 Name</label>
+                                                <div class="row g-2">
+                                                    <div class="col-md-4">
+                                                        <div class="form-floating">
+                                                            <input class="form-control" name="guest_first_names[]" id="guest2_first"
+                                                                placeholder="Guest 2 First Name" value="{{ old('guest_first_names.1') }}">
+                                                            <label for="guest2_first">Guest 2 First Name</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="form-floating">
+                                                            <input class="form-control" name="guest_middle_names[]" id="guest2_middle"
+                                                                placeholder="Guest 2 Middle Name" value="{{ old('guest_middle_names.1') }}">
+                                                            <label for="guest2_middle">Guest 2 Middle Name</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="form-floating">
+                                                            <input class="form-control" name="guest_last_names[]" id="guest2_last"
+                                                                placeholder="Guest 2 Last Name" value="{{ old('guest_last_names.1') }}">
+                                                            <label for="guest2_last">Guest 2 Last Name</label>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -960,25 +1026,32 @@
             const guestSection = document.getElementById('guestNamesSection');
             const guest1Field = document.getElementById('guest1Field');
             const guest2Field = document.getElementById('guest2Field');
-            const guest1Input = document.getElementById('guest1');
-            const guest2Input = document.getElementById('guest2');
+            const guest1FirstInput = document.getElementById('guest1_first');
+            const guest1LastInput = document.getElementById('guest1_last');
+            const guest2FirstInput = document.getElementById('guest2_first');
+            const guest2LastInput = document.getElementById('guest2_last');
 
             // Hide all fields first
             guest1Field.classList.remove('show');
             guest2Field.classList.remove('show');
-            guest1Input.required = false;
-            guest2Input.required = false;
+            guest1FirstInput.required = false;
+            guest1LastInput.required = false;
+            guest2FirstInput.required = false;
+            guest2LastInput.required = false;
 
             if (guestCount === '1') {
                 guestSection.style.display = 'block';
                 guest1Field.classList.add('show');
-                guest1Input.required = true;
+                guest1FirstInput.required = true;
+                guest1LastInput.required = true;
             } else if (guestCount === '2') {
                 guestSection.style.display = 'block';
                 guest1Field.classList.add('show');
                 guest2Field.classList.add('show');
-                guest1Input.required = true;
-                guest2Input.required = true;
+                guest1FirstInput.required = true;
+                guest1LastInput.required = true;
+                guest2FirstInput.required = true;
+                guest2LastInput.required = true;
             } else {
                 guestSection.style.display = 'none';
             }
@@ -1032,6 +1105,10 @@
                     name: 'First Name'
                 },
                 {
+                    id: 'middle_name',
+                    name: 'Middle Name'
+                },
+                {
                     id: 'last_name',
                     name: 'Last Name'
                 },
@@ -1061,18 +1138,30 @@
             // Check guest names if guest_count is selected
             const guestCount = document.getElementById('guest_count').value;
             if (guestCount === '1') {
-                const guest1 = document.getElementById('guest1');
-                if (!guest1.value.trim()) {
-                    missingFields.push('Guest 1 Name');
+                const guest1First = document.getElementById('guest1_first');
+                const guest1Last = document.getElementById('guest1_last');
+                if (!guest1First.value.trim()) {
+                    missingFields.push('Guest 1 First Name');
+                }
+                if (!guest1Last.value.trim()) {
+                    missingFields.push('Guest 1 Last Name');
                 }
             } else if (guestCount === '2') {
-                const guest1 = document.getElementById('guest1');
-                const guest2 = document.getElementById('guest2');
-                if (!guest1.value.trim()) {
-                    missingFields.push('Guest 1 Name');
+                const guest1First = document.getElementById('guest1_first');
+                const guest1Last = document.getElementById('guest1_last');
+                const guest2First = document.getElementById('guest2_first');
+                const guest2Last = document.getElementById('guest2_last');
+                if (!guest1First.value.trim()) {
+                    missingFields.push('Guest 1 First Name');
                 }
-                if (!guest2.value.trim()) {
-                    missingFields.push('Guest 2 Name');
+                if (!guest1Last.value.trim()) {
+                    missingFields.push('Guest 1 Last Name');
+                }
+                if (!guest2First.value.trim()) {
+                    missingFields.push('Guest 2 First Name');
+                }
+                if (!guest2Last.value.trim()) {
+                    missingFields.push('Guest 2 Last Name');
                 }
             }
 

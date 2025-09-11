@@ -48,7 +48,7 @@
                                 <div class="booking-info">
                                     <div class="info-row">
                                         <span class="label">Full Name:</span>
-                                        <span class="value">{{ $booking->first_name }} {{ $booking->last_name }}</span>
+                                        <span class="value">{{ $booking->first_name }} {{ $booking->middle_name ? $booking->middle_name . ' ' : '' }}{{ $booking->last_name }}</span>
                                     </div>
                                     <div class="info-row">
                                         <span class="label">Country:</span>
@@ -60,7 +60,22 @@
                                     </div>
                                     <div class="info-row">
                                         <span class="label">Email:</span>
-                                        <span class="value">{{ $booking->email ?? 'Not specified' }}</span>
+                                        <span class="value">{{ $booking->email }}</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="label">Payment Slip:</span>
+                                        <span class="value">
+                                            @if($booking->payment_slip)
+                                                <i class="fas fa-check-circle text-success me-1"></i>
+                                                Uploaded Successfully
+                                                <a href="{{ asset('storage/' . $booking->payment_slip) }}" target="_blank" class="btn btn-sm btn-outline-primary ms-2">
+                                                    <i class="fas fa-eye me-1"></i>View
+                                                </a>
+                                            @else
+                                                <i class="fas fa-times-circle text-danger me-1"></i>
+                                                Not uploaded
+                                            @endif
+                                        </span>
                                     </div>
                                 </div>
                             </div>
@@ -105,7 +120,7 @@
                             @foreach($booking->guests as $index => $guest)
                             <div class="guest-item">
                                 <span class="guest-number">{{ $index + 1 }}.</span>
-                                <span class="guest-name">{{ $guest->name }}</span>
+                                <span class="guest-name">{{ $guest->first_name }} {{ $guest->middle_name ? $guest->middle_name . ' ' : '' }}{{ $guest->last_name }}</span>
                             </div>
                             @endforeach
                         </div>

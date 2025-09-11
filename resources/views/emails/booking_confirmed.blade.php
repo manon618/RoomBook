@@ -182,7 +182,7 @@
         
         <!-- Content -->
         <div class="content">
-            <h2>Hello {{ $booking->first_name }} {{ $booking->last_name }},</h2>
+            <h2>Hello {{ $booking->first_name }} {{ $booking->middle_name ? $booking->middle_name . ' ' : '' }}{{ $booking->last_name }},</h2>
             <p>Thank you for choosing our service! Your booking has been successfully confirmed.</p>
             
             <!-- Booking Details -->
@@ -195,7 +195,7 @@
                         <h4 style="color: #667eea; margin-bottom: 10px;">👤 Guest Information</h4>
                         <div class="info-item">
                             <span class="info-label">Full Name:</span>
-                            <span class="info-value">{{ $booking->first_name }} {{ $booking->last_name }}</span>
+                            <span class="info-value">{{ $booking->first_name }} {{ $booking->middle_name ? $booking->middle_name . ' ' : '' }}{{ $booking->last_name }}</span>
                         </div>
                         <div class="info-item">
                             <span class="info-label">Country:</span>
@@ -207,7 +207,17 @@
                         </div>
                         <div class="info-item">
                             <span class="info-label">Email:</span>
-                            <span class="info-value">{{ $booking->email ?? 'Not specified' }}</span>
+                            <span class="info-value">{{ $booking->email }}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Payment Slip:</span>
+                            <span class="info-value">
+                                @if($booking->payment_slip)
+                                    ✅ Payment slip received and confirmed
+                                @else
+                                    ❌ Payment slip not received
+                                @endif
+                            </span>
                         </div>
                     </div>
                     
@@ -240,7 +250,7 @@
                     <div class="guest-list">
                         @foreach($booking->guests as $index => $guest)
                         <div class="guest-item">
-                            <strong>{{ $index + 1 }}.</strong> {{ $guest->name }}
+                            <strong>{{ $index + 1 }}.</strong> {{ $guest->first_name }} {{ $guest->middle_name ? $guest->middle_name . ' ' : '' }}{{ $guest->last_name }}
                         </div>
                         @endforeach
                     </div>
