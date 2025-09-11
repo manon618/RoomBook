@@ -6,11 +6,9 @@
     <meta http-equiv="Content-Language" content="en">
     <meta name="language" content="English">
     <title>Room Booking - Grand Prince Osaka</title>
-</head>
-
-@extends('layouts.app')
-
-@section('content')
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet">
     <style>
         .booking-container {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -256,7 +254,7 @@
                             </div>
                         @endif
 
-                        <form method="POST" action="{{ route('booking.store') }}" id="bookingForm" enctype="multipart/form-data">
+                        <form id="bookingForm" method="POST" action="{{ route('booking.store') }}" enctype="multipart/form-data" novalidate>
                             @csrf
                             <div class="row g-4">
                                 <!-- Personal Information Section -->
@@ -1050,6 +1048,7 @@
         </div>
     </div>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
     <script>
         function toggleGuestFields() {
             const guestCount = document.getElementById('guest_count').value;
