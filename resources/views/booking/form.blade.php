@@ -895,7 +895,7 @@
                                             Payment Slip (Bank Transfer Receipt) *
                                         </label>
                                         <input type="file" class="form-control" name="payment_slip" id="payment_slip" 
-                                            required accept="image/*">
+                                            required accept="image/*" lang="en">
                                         <div class="form-text mt-2">
                                             <i class="fas fa-info-circle text-primary me-1"></i>
                                             Please upload your bank transfer receipt or payment slip (JPG, PNG format only)
