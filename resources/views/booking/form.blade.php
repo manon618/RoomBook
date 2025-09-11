@@ -469,6 +469,31 @@
                                                     </div>
                                                 </div>
                                             </div>
+                                            <div class="col-12 guest-name-field" id="guest3Field">
+                                                <div class="row g-2">
+                                                    <div class="col-md-4">
+                                                        <div class="form-floating">
+                                                            <input class="form-control" name="guest_first_names[]" id="guest3_first"
+                                                                placeholder="Guest 3 First Name" value="{{ old('guest_first_names.2') }}">
+                                                            <label for="guest3_first">Guest 3 First Name</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="form-floating">
+                                                            <input class="form-control" name="guest_middle_names[]" id="guest3_middle"
+                                                                placeholder="Guest 3 Middle Name" value="{{ old('guest_middle_names.2') }}">
+                                                            <label for="guest3_middle">Guest 3 Middle Name</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="form-floating">
+                                                            <input class="form-control" name="guest_last_names[]" id="guest3_last"
+                                                                placeholder="Guest 3 Last Name" value="{{ old('guest_last_names.2') }}">
+                                                            <label for="guest3_last">Guest 3 Last Name</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -676,6 +701,31 @@
                 }
                 if (!guest2Last.value.trim()) {
                     missingFields.push('Guest 2 Last Name');
+                }
+            } else if (guestCount === '3') {
+                const guest1First = document.getElementById('guest1_first');
+                const guest1Last = document.getElementById('guest1_last');
+                const guest2First = document.getElementById('guest2_first');
+                const guest2Last = document.getElementById('guest2_last');
+                const guest3First = document.getElementById('guest3_first');
+                const guest3Last = document.getElementById('guest3_last');
+                if (!guest1First.value.trim()) {
+                    missingFields.push('Guest 1 First Name');
+                }
+                if (!guest1Last.value.trim()) {
+                    missingFields.push('Guest 1 Last Name');
+                }
+                if (!guest2First.value.trim()) {
+                    missingFields.push('Guest 2 First Name');
+                }
+                if (!guest2Last.value.trim()) {
+                    missingFields.push('Guest 2 Last Name');
+                }
+                if (!guest3First.value.trim()) {
+                    missingFields.push('Guest 3 First Name');
+                }
+                if (!guest3Last.value.trim()) {
+                    missingFields.push('Guest 3 Last Name');
                 }
             }
 
