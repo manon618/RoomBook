@@ -246,7 +246,7 @@
                             </div>
                         @endif
 
-                        <form method="POST" action="{{ route('booking.store') }}" id="bookingForm">
+                        <form method="POST" action="{{ route('booking.store') }}" id="bookingForm" enctype="multipart/form-data">
                             @csrf
                             <div class="row g-4">
                                 <!-- Personal Information Section -->
