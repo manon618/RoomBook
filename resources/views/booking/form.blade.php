@@ -889,15 +889,17 @@
                                 </div>
 
                                 <div class="col-12">
-                                    <div class="form-floating position-relative">
+                                    <div class="position-relative">
+                                        <label for="payment_slip" class="form-label fw-bold">
+                                            <i class="fas fa-receipt me-2 text-primary"></i>
+                                            Payment Slip (Bank Transfer Receipt) *
+                                        </label>
                                         <input type="file" class="form-control" name="payment_slip" id="payment_slip" 
-                                            required accept="image/*,.pdf" placeholder="Payment Slip">
-                                        <label for="payment_slip">Payment Slip (Bank Transfer Receipt) *</label>
-                                        <i class="fas fa-receipt input-icon"></i>
-                                    </div>
-                                    <div class="form-text mt-2">
-                                        <i class="fas fa-info-circle text-primary me-1"></i>
-                                        Please upload your bank transfer receipt or payment slip (JPG, PNG, PDF format)
+                                            required accept="image/*,.pdf">
+                                        <div class="form-text mt-2">
+                                            <i class="fas fa-info-circle text-primary me-1"></i>
+                                            Please upload your bank transfer receipt or payment slip (JPG, PNG, PDF format)
+                                        </div>
                                     </div>
                                 </div>
 
