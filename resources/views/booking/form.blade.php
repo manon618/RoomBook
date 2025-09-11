@@ -1137,6 +1137,12 @@
                 }
             });
 
+            // Check payment slip file upload
+            const paymentSlipInput = document.getElementById('payment_slip');
+            if (!paymentSlipInput.files || paymentSlipInput.files.length === 0) {
+                missingFields.push('Payment Slip');
+            }
+
             // Check guest names if guest_count is selected
             const guestCount = document.getElementById('guest_count').value;
             if (guestCount === '1') {
