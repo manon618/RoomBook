@@ -211,13 +211,20 @@
                         </div>
                         <div class="info-item">
                             <span class="info-label">Payment Slip:</span>
-                            <span class="info-value">
+                            <div class="info-value">
                                 @if($booking->payment_slip)
-                                    ✅ Payment slip received and confirmed
+                                    <div style="margin-top: 10px;">
+                                        <p style="margin-bottom: 8px; color: #28a745; font-weight: bold;">
+                                            ✅ Payment slip received and confirmed
+                                        </p>
+                                        <img src="{{ asset('storage/' . $booking->payment_slip) }}" 
+                                             alt="Payment Slip" 
+                                             style="max-width: 100%; max-height: 300px; border: 2px solid #ddd; border-radius: 8px; display: block;">
+                                    </div>
                                 @else
-                                    ❌ Payment slip not received
+                                    <span style="color: #dc3545;">❌ Payment slip not received</span>
                                 @endif
-                            </span>
+                            </div>
                         </div>
                     </div>
                     

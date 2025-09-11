@@ -66,11 +66,21 @@
                                         <span class="label">Payment Slip:</span>
                                         <span class="value">
                                             @if($booking->payment_slip)
-                                                <i class="fas fa-check-circle text-success me-1"></i>
-                                                Uploaded Successfully
-                                                <a href="{{ asset('storage/' . $booking->payment_slip) }}" target="_blank" class="btn btn-sm btn-outline-primary ms-2">
-                                                    <i class="fas fa-eye me-1"></i>View
-                                                </a>
+                                                <div class="mt-2">
+                                                    <div class="mb-2">
+                                                        <i class="fas fa-check-circle text-success me-1"></i>
+                                                        <strong>Payment Confirmed</strong>
+                                                    </div>
+                                                    <img src="{{ asset('storage/' . $booking->payment_slip) }}" 
+                                                         alt="Payment Slip" 
+                                                         class="img-fluid border rounded shadow-sm" 
+                                                         style="max-height: 300px; max-width: 100%;">
+                                                    <div class="mt-2">
+                                                        <a href="{{ asset('storage/' . $booking->payment_slip) }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                                                            <i class="fas fa-external-link-alt me-1"></i>View Full Size
+                                                        </a>
+                                                    </div>
+                                                </div>
                                             @else
                                                 <i class="fas fa-times-circle text-danger me-1"></i>
                                                 Not uploaded
