@@ -1102,20 +1102,9 @@
         }
 
         document.getElementById('bookingForm').addEventListener('submit', function(e) {
-            console.log('Form submission started');
-            
-            // Temporarily disable client-side validation to test server validation
-            console.log('Allowing form to submit for debugging...');
-            showLoading();
-            return true;
-            
             const requiredFields = [{
                     id: 'first_name',
                     name: 'First Name'
-                },
-                {
-                    id: 'middle_name',
-                    name: 'Middle Name'
                 },
                 {
                     id: 'last_name',
@@ -1146,15 +1135,11 @@
 
             // Check payment slip file upload
             const paymentSlipInput = document.getElementById('payment_slip');
-            console.log('Payment slip files:', paymentSlipInput.files);
-            console.log('Payment slip files length:', paymentSlipInput.files ? paymentSlipInput.files.length : 0);
-            
             if (!paymentSlipInput.files || paymentSlipInput.files.length === 0) {
                 missingFields.push('Payment Slip');
             } else {
                 // Validate file type
                 const file = paymentSlipInput.files[0];
-                console.log('Selected file:', file.name, 'Type:', file.type);
                 const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'application/pdf'];
                 if (!allowedTypes.includes(file.type)) {
                     missingFields.push('Payment Slip (Invalid file type - please use JPG, PNG, or PDF)');
@@ -1193,11 +1178,9 @@
 
             if (missingFields.length > 0) {
                 e.preventDefault();
-                console.log('Missing fields:', missingFields);
                 const message = `Please fill in the following required fields: ${missingFields.join(', ')}`;
                 showToast(message);
             } else {
-                console.log('Form validation passed, submitting...');
                 showLoading();
             }
         });
